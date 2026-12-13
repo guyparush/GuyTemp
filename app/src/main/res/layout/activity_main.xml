@@ -1,0 +1,83 @@
+
+
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#101A16"
+    android:padding="24dp">
+
+    <TextView
+        android:id="@+id/tvTitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="חידוני כדורגל"
+        android:textColor="#FFFFFF"
+        android:textSize="30sp"
+        android:textStyle="bold"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintBottom_toTopOf="@id/tvSubtitle"
+        app:layout_constraintVertical_chainStyle="packed"
+        android:layout_marginBottom="8dp" />
+
+    <TextView
+        android:id="@+id/tvSubtitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Choose your game"
+        android:textColor="#A5C6B5"
+        android:textSize="16sp"
+        app:layout_constraintTop_toBottomOf="@id/tvTitle"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintBottom_toTopOf="@id/btnPoeltl"
+        android:layout_marginBottom="40dp" />
+
+    <Button
+        android:id="@+id/btnPoeltl"
+        android:layout_width="0dp"
+        android:layout_height="60dp"
+        android:text="נחש לפי מאפייינים"
+        app:layout_constraintTop_toBottomOf="@id/tvSubtitle"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintBottom_toTopOf="@id/btnTrivia"
+        android:layout_marginBottom="16dp" />
+
+    <Button
+        android:id="@+id/btnTrivia"
+        android:layout_width="0dp"
+        android:layout_height="60dp"
+        android:text="Football Trivia"
+        app:layout_constraintTop_toBottomOf="@id/btnPoeltl"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintBottom_toTopOf="@id/btnTeams"
+        android:layout_marginBottom="16dp" />
+
+    <Button
+        android:id="@+id/btnTeams"
+        android:layout_width="0dp"
+        android:layout_height="60dp"
+        android:text="נחש לפי הסטוריה"
+        app:layout_constraintTop_toBottomOf="@id/btnTrivia"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintBottom_toTopOf="@id/btnLeaderboard"
+        android:layout_marginBottom="16dp" />
+
+    <Button
+        android:id="@+id/btnLeaderboard"
+        android:layout_width="0dp"
+        android:layout_height="60dp"
+        android:text="Leaderboard"
+        app:layout_constraintTop_toBottomOf="@id/btnTeams"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>
