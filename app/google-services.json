@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "853282007816",
+    "project_id": "guyfootball-942eb-593a4",
+    "storage_bucket": "guyfootball-942eb-593a4.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:853282007816:android:9ec0923963a367bb801abd",
+        "android_client_info": {
+          "package_name": "com.katza.guyprojectapplication"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC5kdClcrlrA8RdZVVhnveHk0HMN421Ios"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
