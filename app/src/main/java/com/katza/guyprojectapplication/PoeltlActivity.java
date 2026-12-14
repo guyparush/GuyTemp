@@ -5,7 +5,10 @@ import android.os.Bundle;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.TextView;
+import com.google.firebase.firestore.FirebaseFirestore;
+import com.google.firebase.firestore.QueryDocumentSnapshot;
 
+import java.util.ArrayList;
 import androidx.appcompat.app.AppCompatActivity;
 
 public class PoeltlActivity extends AppCompatActivity {
@@ -18,6 +21,8 @@ public class PoeltlActivity extends AppCompatActivity {
     private TextView tvAttempts;
 
     private final int MAX_ATTEMPTS = 8;
+    private FirebaseFirestore db;
+
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -29,21 +34,21 @@ public class PoeltlActivity extends AppCompatActivity {
         tvFeedback = findViewById(R.id.tvFeedback);
         tvAttempts = findViewById(R.id.tvAttempts);
 
-        Players[] players = {
-                new Players("Omri Glazer", 30, "Israel", "Goalkeeper", "Red Star"),
-                new Players("Daniel Peretz", 26, "Israel", "Goalkeeper", "Southampton"),
-                new Players("Manor Solomon", 27, "Israel", "Forward", "West Ham"),
-                new Players("Dor Peretz", 31, "Israel", "Midfielder", "Maccabi Tel Aviv")
-        };
+        db = FirebaseFirestore.getInstance();
 
-        game = new PoeltlGame(players);
+        btnGuess.setEnabled(false);
+
+        loadPlayersFromFirebase();
 
         tvAttempts.setText("Attempts: 0/" + MAX_ATTEMPTS);
 
         btnGuess.setOnClickListener(v -> checkPlayerGuess());
     }
 
-        private void checkPlayerGuess() {
+    private void loadPlayersFromFirebase() {
+    }
+
+    private void checkPlayerGuess() {
 
             String guess = etPlayerGuess.getText().toString().trim();
 
