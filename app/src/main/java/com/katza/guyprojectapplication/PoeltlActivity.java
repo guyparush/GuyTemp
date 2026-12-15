@@ -8,8 +8,9 @@ import android.widget.TextView;
 import com.google.firebase.firestore.FirebaseFirestore;
 import com.google.firebase.firestore.QueryDocumentSnapshot;
 
-import java.util.ArrayList;
 import androidx.appcompat.app.AppCompatActivity;
+
+import java.util.ArrayList;
 
 public class PoeltlActivity extends AppCompatActivity {
 
@@ -46,6 +47,54 @@ public class PoeltlActivity extends AppCompatActivity {
     }
 
     private void loadPlayersFromFirebase() {
+
+        db.collection("players")
+                .get()
+                .addOnSuccessListener(querySnapshot -> {
+
+                    ArrayList<Players> playersList = new ArrayList<>();
+
+                    for (QueryDocumentSnapshot document : querySnapshot) {
+
+                        String name = document.getString("name");
+                        Long age = document.getLong("age");
+                        String nationality = document.getString("nationality");
+                        String position = document.getString("position");
+                        String team = document.getString("team");
+
+                        if (name != null && age != null &&
+                                nationality != null && position != null &&
+                                team != null) {
+
+                            Players player = new Players(
+                                    name,
+                                    age.intValue(),
+                                    nationality,
+                                    position,
+                                    team
+                            );
+
+                            playersList.add(player);
+                        }
+                    }
+
+                    if (playersList.isEmpty()) {
+                        tvFeedback.setText("No players found in Firebase");
+                        return;
+                    }
+
+                    Players[] players = playersList.toArray(new Players[0]);
+
+                    game = new PoeltlGame(players);
+
+                    btnGuess.setEnabled(true);
+
+                    tvFeedback.setText("Game is ready! Guess the player.");
+
+                })
+                .addOnFailureListener(e -> {
+                    tvFeedback.setText("Failed to load players: " + e.getMessage());
+                });
     }
 
     private void checkPlayerGuess() {
