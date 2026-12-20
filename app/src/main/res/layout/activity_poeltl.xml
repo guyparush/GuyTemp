@@ -24,7 +24,7 @@
         android:id="@+id/tvInstructions"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Guess the mystery football player"
+        android:text="נחש את שחקן הכדורגל הסודי"
         android:textColor="#A5C6B5"
         android:textSize="16sp"
         android:layout_marginTop="16dp"
@@ -36,7 +36,7 @@
         android:id="@+id/tvAttempts"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Attempts: 0/8"
+        android:text="ניסיונות: 0/8"
         android:textColor="#FFFFFF"
         android:textSize="18sp"
         android:layout_marginTop="32dp"
@@ -48,21 +48,22 @@
         android:id="@+id/etPlayerGuess"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:hint="Enter player name"
+        android:hint="הכנס שם שחקן"
         android:textColor="#FFFFFF"
         android:textColorHint="#A5C6B5"
-        android:inputType="textCapWords"
+        android:inputType="text"
+        android:textDirection="rtl"
+        android:gravity="right"
         android:singleLine="true"
         android:layout_marginTop="32dp"
         app:layout_constraintTop_toBottomOf="@id/tvAttempts"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"/>
-
     <Button
         android:id="@+id/btnGuess"
         android:layout_width="0dp"
         android:layout_height="60dp"
-        android:text="CHECK GUESS"
+        android:text="בדוק ניחוש"
         android:layout_marginTop="16dp"
         app:layout_constraintTop_toBottomOf="@id/etPlayerGuess"
         app:layout_constraintStart_toStartOf="parent"
@@ -72,13 +73,76 @@
         android:id="@+id/tvFeedback"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:text="Your hints will appear here"
+        android:text=""
         android:textColor="#FFFFFF"
         android:textSize="16sp"
         android:gravity="center"
-        android:layout_marginTop="32dp"
+        android:layout_marginTop="16dp"
         app:layout_constraintTop_toBottomOf="@id/btnGuess"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"/>
+
+    <HorizontalScrollView
+        android:id="@+id/horizontalTableScroll"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginTop="16dp"
+        android:fillViewport="true"
+        android:scrollbars="horizontal"
+        app:layout_constraintTop_toBottomOf="@id/tvFeedback"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <ScrollView
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:fillViewport="true">
+
+            <TableLayout
+                android:id="@+id/tableGuesses"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:stretchColumns="*">
+
+                <TableRow
+                    android:background="#263B32">
+                    <TextView
+                        android:text="אזרחות"
+                        android:textColor="#FFFFFF"
+                        android:textStyle="bold"
+                        android:padding="10dp"/>
+
+                    <TextView
+                        android:text="שחקן"
+                        android:textColor="#FFFFFF"
+                        android:textStyle="bold"
+                        android:padding="10dp"/>
+
+                    <TextView
+                        android:text="גיל"
+                        android:textColor="#FFFFFF"
+                        android:textStyle="bold"
+                        android:padding="10dp"/>
+
+                    <TextView
+                        android:text="עמדה"
+                        android:textColor="#FFFFFF"
+                        android:textStyle="bold"
+                        android:padding="10dp"/>
+
+                    <TextView
+                        android:text="קבוצה"
+                        android:textColor="#FFFFFF"
+                        android:textStyle="bold"
+                        android:padding="10dp"/>
+
+                </TableRow>
+
+            </TableLayout>
+
+        </ScrollView>
+
+    </HorizontalScrollView>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

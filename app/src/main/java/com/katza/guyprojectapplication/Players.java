@@ -9,16 +9,12 @@ class Players {
     private String position;
     private String team;
 
-    public Players(String omriGlazer, int i, String israel, String goalkeeper, String redStar) {
-    }
-
-    public void Player(String name, int age, String nationality, String position, String team) {
+    public Players(String name, int age, String nationality, String position, String team) {
         this.name = name;
         this.age = age;
         this.nationality = nationality;
         this.position = position;
         this.team = team;
-
     }
 
     public String getName() {
@@ -40,6 +36,4 @@ class Players {
     public String getTeam() {
         return team;
     }
-
 }
-
