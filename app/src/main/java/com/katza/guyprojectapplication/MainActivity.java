@@ -32,7 +32,8 @@ public class MainActivity extends AppCompatActivity {
 
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_main);
-
+        FootballApi api = new FootballApi(this);
+        api.getPlayers();
         // Game buttons
         btnPoeltl = findViewById(R.id.btnPoeltl);
         btnTrivia = findViewById(R.id.btnTrivia);

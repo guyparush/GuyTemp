@@ -234,8 +234,7 @@ public class PoeltlActivity extends AppCompatActivity {
         return GRAY;
     }
 
-    private int getPositionColor(String guessedPosition,
-                                 String secretPosition) {
+    private int getPositionColor(String guessedPosition, String secretPosition) {
 
         if (guessedPosition.equals(secretPosition)) {
             return GREEN;
@@ -244,8 +243,7 @@ public class PoeltlActivity extends AppCompatActivity {
         int guessedGroup = getPositionGroup(guessedPosition);
         int secretGroup = getPositionGroup(secretPosition);
 
-        if (guessedGroup != -1 && secretGroup != -1 &&
-                Math.abs(guessedGroup - secretGroup) == 1) {
+        if (guessedGroup == secretGroup && guessedGroup != -1) {
             return YELLOW;
         }
 
